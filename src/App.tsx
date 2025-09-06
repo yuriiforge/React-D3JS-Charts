@@ -9,6 +9,7 @@ const App = () => {
       <div className="row">
         <LineChart height={400} width={400} />
         <TimeSeries height={400} width={400} />
+        <Histogram width={900} height={500} />
       </div>
     </div>
   );
