@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ChartData, generateData } from '../../utils/generateData';
-import { drawChart } from '../../utils/drawChart';
+import { drawLineChart } from '../../utils/drawLineChart';
 
 interface Props {
   height: number;
@@ -12,14 +12,19 @@ const LineChart = ({ width, height }: Props) => {
 
   useEffect(() => {
     if (data.length > 0) {
-      drawChart({ containerId: 'container', width, height, data });
+      drawLineChart({ containerId: 'container', width, height, data });
     } else {
       const chartData = generateData();
       setData(chartData);
     }
   }, [data, width, height]);
 
-  return <div id="container"></div>;
+  return (
+    <div>
+      <h4> Line Chart - static fake data </h4>
+      <div id="container"></div>
+    </div>
+  );
 };
 
 export default LineChart;

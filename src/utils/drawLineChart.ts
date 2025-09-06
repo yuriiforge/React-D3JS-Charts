@@ -1,19 +1,19 @@
 import * as d3 from 'd3';
 import { ChartData } from './generateData';
 
-interface DrawChartOptions {
+interface DrawLineChartOptions {
   containerId: string;
   width: number;
   height: number;
   data: ChartData[];
 }
 
-export const drawChart = ({
+export const drawLineChart = ({
   containerId,
   width,
   height,
   data,
-}: DrawChartOptions) => {
+}: DrawLineChartOptions) => {
   const margin = { top: 10, right: 50, bottom: 50, left: 50 };
 
   const yMinValue = d3.min(data, (d) => d.value) ?? 0;
